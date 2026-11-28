@@ -2,9 +2,9 @@
 
 Project spec files live in `.spec/` at the repository root. This file is the only home for when to use them and which command to run. Language rules stay in `references/domain.md`. The reply decision log stays in `references/grill.md`.
 
-This file does not apply to `/grill-me`.
+`/grill-me` writes the store. `/ship-it` reads it, then updates it when a check passes.
 
-Do not create `.spec/` for a typo, a rename, or a one-line fix.
+Do not create `.spec/` for a typo, a rename, or a one-line fix in existing code.
 
 The scripts live in the ship-it skill root. That root is the folder that contains `SKILL.md`. Do not read a script unless a command fails.
 
@@ -87,7 +87,7 @@ When the user changes a requirement, edit the module prose, then run `change-con
 
 Do not call the spec edit done until `validate` prints `STATUS: OK`.
 
-## Grill with docs
+## During /grill-me
 
 Run `init` before the first write when no store and no root glossary exist. When a root glossary exists, follow the ask rule above.
 

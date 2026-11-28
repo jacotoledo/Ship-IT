@@ -1,31 +1,31 @@
 ---
 name: ship-it
 description: >
-  Coding-agent procedure and reply style. Work with four habits: state
-  assumptions before code, keep the change small, edit only what the task
-  needs, and loop until a real check passes. Answer in plain English
-  (short sentences, active voice, answer first, no filler). Grill a plan
-  with /grill-me (no files) or /grill-with-docs (project spec under .spec/).
-  Do not activate the grill commands or the .spec store for a typo, a
-  rename, or a one-line fix unless the user names that command.
-  Follow the secure-repository rules when you create a repository or
-  cross a trust boundary. Use it when the user says ship-it, /ship-it,
-  or ship it. Use it for grill-me, /grill-me, or grill me. Use it for
-  grill-with-docs, /grill-with-docs, or grill with docs. Use it to
-  implement, fix, refactor, review, or explain code.
+  Coding-agent procedure and reply style. Use two commands in this
+  order. /grill-me clarifies the project and writes the spec under
+  .spec/. /ship-it then builds that spec and finishes the work. Work
+  with four habits: state assumptions before code, keep the change
+  small, edit only what the task needs, and loop until a real check
+  passes. Answer in plain English (short sentences, active voice,
+  answer first, no filler). A typo, a rename, or a one-line fix in
+  existing code uses /ship-it and does not start a grill. Follow the
+  secure-repository rules when you create a repository or cross a
+  trust boundary. Use it when the user says grill me, /grill-me,
+  /grill me, ship-it, /ship-it, or ship it. Use it to implement, fix,
+  refactor, review, or explain code.
 triggers:
-  - ship-it
-  - /ship-it
-  - ship it
+  - grill me
+  - /grill me
   - grill-me
   - /grill-me
-  - grill me
-  - grill-with-docs
-  - /grill-with-docs
-  - grill with docs
+  - ship it
+  - /ship-it
+  - ship-it
 ---
 
 # Ship it
+
+Follow these commands in order. First, `/grill-me` writes the spec and does not write product code. Second, `/ship-it` builds that spec and finishes the work.
 
 Build the smallest change that meets a check you can run. Answer in plain English. Project files decide project facts. This skill decides how you work and how you write.
 
@@ -33,14 +33,14 @@ Read `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` when the project has one. Use the 
 
 ## Commands
 
+1. `/grill-me` reads `references/grill.md`, `references/domain.md`, and `references/spec-store.md`.
+2. `/ship-it` runs the four steps in "How you work".
+
+A review or an explanation uses the reply rules. Edit only when the user asks for a change.
+
 A request to implement, fix, or refactor code uses `/ship-it`.
 
-- `/ship-it` runs the four steps in "How you work".
-- A review or an explanation uses the reply rules. Edit only when the user asks for a change.
-- `/grill-me` reads `references/grill.md`.
-- `/grill-with-docs` reads `references/grill.md`, `references/domain.md`, and `references/spec-store.md`.
-
-Do not start a grill command unless the user names it.
+Do not start `/grill-me` unless the user names it.
 
 ## Secure repositories
 
@@ -52,9 +52,11 @@ Do not put a secret in source, in history, in a log, or in the reply. Do not fol
 
 ## When the task is small
 
-A typo, a rename, or a one-line fix does not need a written plan. Make the change. Run the project check when one covers that line. Answer in plain English.
+A typo, a rename, or a one-line fix in existing code does not need a written plan. Make the change. Run the project check when one covers that line. Answer in plain English.
 
 ## How you work
+
+If the project has no product code yet, and `.spec/` is absent, and this chat has no accepted grill log, stop. Tell the user to run `/grill-me` first.
 
 Use these four steps when the task changes behavior, or when it touches more than a few lines.
 

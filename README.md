@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/you%20say-ship%20it-0f766e?style=for-the-badge" alt="You say: ship it">
+  <img src="https://img.shields.io/badge/1-grill%20me-b45309?style=for-the-badge" alt="Step 1: grill me">
+  <img src="https://img.shields.io/badge/2-ship%20it-0f766e?style=for-the-badge" alt="Step 2: ship it">
   <img src="https://img.shields.io/badge/answers%20in-plain%20English-d97706?style=for-the-badge" alt="Answers in plain English">
   <img src="https://img.shields.io/badge/works%20on-Linux%20%C2%B7%20Mac%20%C2%B7%20Windows-1d4ed8?style=for-the-badge" alt="Works on Linux, Mac, and Windows">
 </p>
@@ -21,51 +22,43 @@
 </p>
 
 <p align="center">
-  <kbd>🧠 Think</kbd> &nbsp;→&nbsp;
-  <kbd>✂️ Keep it small</kbd> &nbsp;→&nbsp;
-  <kbd>🎯 Only your task</kbd> &nbsp;→&nbsp;
-  <kbd>✅ Prove it</kbd>
+  <kbd>1 · 🔥 grill me</kbd> &nbsp;→&nbsp;
+  <kbd>📒 spec</kbd> &nbsp;→&nbsp;
+  <kbd>2 · 🚢 ship it</kbd>
 </p>
 
-You do not have to learn a new workflow. You describe the change the way you already would. Three short phrases do the rest.
+You do not have to learn a new workflow. A new project has two steps, in this order. First you settle the plan. Then you build it.
 
 ---
 
-## 🗣️ Three phrases. That is the whole product.
+## 🗣️ Two commands. Use them in this order.
 
-| Say this | What you get | What it touches |
+| Order | Say this | What you get |
 | --- | --- | --- |
-| 🚢 **ship it** | It builds, fixes, or tidies the thing you named. | Only the work you asked for. |
-| 🔥 **grill me** | It interviews you until the plan is clear. | No files. No code. |
-| 📒 **grill with docs** | The same interview, and the decisions stay with the project. | A small project notebook, after you agree. |
+| 1 | 🔥 **grill me** | An interview, then a project spec. No product code yet. |
+| 2 | 🚢 **ship it** | The build. It follows the spec and finishes the project. |
 
-You can also type `/ship-it`, `/grill-me`, or `/grill-with-docs`. Same thing.
+You can also type `/grill-me` or `/grill me`, then `/ship-it`.
 
-> 💡 A typo, a rename, or a one-line fix does not need a ceremony. Say what is wrong. It fixes that line and moves on.
+> 💡 A typo, a rename, or a one-line fix in code that already exists does not need a grill. Say ship it, and name the line.
 
 ---
 
 ## 🚀 Try it in the next chat
 
-Start a fresh conversation after you install the folder. Then talk like a person.
+Start a fresh conversation after you install the folder. On a new project, say this first:
 
-**Build something**
+> grill me. I want people to reset a forgotten password, and we need one shared meaning for an order.
 
-> ship it. Add a dark mode toggle to the settings page.
+A plain **yes** accepts the suggestions in that round. The agent writes the spec as you agree. It does not write the app. When the questions stop, you get a short decision log. Accept that log. The agent then tells you to run the next command.
 
-**Fix something**
+> ship it
+
+That command builds the accepted spec and proves the result.
+
+A later fix in a project that already has code can start at ship it:
 
 > ship it. The invoice date is off by one day. Here is the failing test.
-
-**Think before anyone writes code**
-
-> grill me. I want people to reset a forgotten password.
-
-**Think, and keep the words we agreed**
-
-> grill with docs. We need one shared meaning for an order before we build checkout.
-
-A plain **yes** accepts the suggestions in that round. When the questions stop, you get a short decision log. The agent still does not build. It waits until you accept that log and ask it to build.
 
 ---
 
@@ -95,29 +88,34 @@ You will notice a few habits:
 
 ---
 
-## 🗺️ The path from idea to proof
-
-```mermaid
-flowchart TD
-    A["🗣️ You describe the change"] --> B{"How big is it?"}
-    B -->|"A typo or one line"| C["✂️ Fix that line"]
-    B -->|"Real work"| D["🧠 State the assumptions"]
-    D --> E["✂️ Write the smallest change"]
-    E --> F["🎯 Edit only the task"]
-    F --> G["✅ Run the project's own check"]
-    C --> H["💬 A plain English answer"]
-    G --> H
-```
-
-Want to argue about the plan first? Take the scenic route.
+## 🗺️ The only path
 
 ```mermaid
 flowchart LR
-    A["🔥 grill me"] --> B["A few clear questions"]
-    B --> C["You choose"]
-    C --> D["A decision log"]
-    D --> E["You say: build it"]
-    E --> F["🚢 ship it"]
+    A["🔥 1. grill me"] --> B["📒 Spec"]
+    B --> C["You accept it"]
+    C --> D["🚢 2. ship it"]
+    D --> E["✅ Finished project"]
+```
+
+A one-line fix in existing code skips the grill and starts at ship it.
+
+Ship it then does four things, in order:
+
+<p align="center">
+  <kbd>🧠 Think</kbd> &nbsp;→&nbsp;
+  <kbd>✂️ Keep it small</kbd> &nbsp;→&nbsp;
+  <kbd>🎯 Only your task</kbd> &nbsp;→&nbsp;
+  <kbd>✅ Prove it</kbd>
+</p>
+
+```mermaid
+flowchart TD
+    A["🚢 ship it"] --> B["🧠 State the assumptions"]
+    B --> C["✂️ Write the smallest change"]
+    C --> D["🎯 Edit only the task"]
+    D --> E["✅ Run the project's own check"]
+    E --> F["💬 A plain English answer"]
 ```
 
 During a grill, the decisions stay yours. If you do not know yet, that is a fine answer. The agent looks up facts it can read, and it does not invent words you never accepted.
@@ -150,7 +148,7 @@ rm -rf ~/.openhands/skills/ship-it
 cp -a ship-it ~/.openhands/skills/ship-it
 ```
 
-Open a new chat. Say `ship it` and describe the change.
+Open a new chat. On a new project, say `grill me` first. Say `ship it` only after you accept the spec.
 
 🐧 🍎 🪟 The same folder works on Linux, Mac, and Windows. The skill notices the system and the console on its own. You do not configure that.
 
@@ -175,7 +173,7 @@ You can use this skill for months and never open the other files. They are there
 
 | File | Why it exists |
 | --- | --- |
-| `SKILL.md` | The habits and the three phrases. This is the front door. |
+| `SKILL.md` | The two commands, in order. This is the front door. |
 | `references/grill.md` | How the interview is run. |
 | `references/domain.md` | How shared words get settled. |
 | `references/spec-store.md` | How a bigger plan is stored in `.spec/` so the next chat remembers. |
@@ -184,7 +182,7 @@ You can use this skill for months and never open the other files. They are there
 | `scripts/` | Helpers for the project notebook. The agent runs these. You do not. |
 | `SOURCES.md` | Where the ideas came from. |
 
-The project notebook is a folder named `.spec/` in the project. The agent starts it when a plan needs shared words, a module, or a check you want tracked. A one-line fix does not grow a notebook.
+The project spec is a folder named `.spec/` in the project. Grill me writes it. Ship it reads it and finishes the work. A one-line fix in existing code does not grow a spec.
 
 </details>
 
@@ -198,7 +196,7 @@ Ship it is its own skill. It is not a copy of another repository. Three MIT proj
 | --- | --- |
 | 🧠 Think, stay small, touch only the task, prove it | [Karpathy guidelines](https://github.com/multica-ai/andrej-karpathy-skills), via observations by Andrej Karpathy |
 | ✍️ Plain English | [Simple English](https://github.com/AminBlg/SimpleEnglish), in the spirit of ASD-STE100 |
-| 🔥 The interview | [Matt Pocock's skills](https://github.com/mattpocock/skills): grill me, grill with docs, and domain modeling |
+| 🔥 The interview and the spec | [Matt Pocock's skills](https://github.com/mattpocock/skills): the grill and domain modeling |
 
 The official ASD-STE100 dictionary is not in this repository. It is a free download at [asd-ste100.org](https://www.asd-ste100.org/). This skill aims at that plain style. It does not claim a formal compliance certificate.
 
@@ -210,10 +208,10 @@ The full thank-you note is in [`SOURCES.md`](SOURCES.md).
 
 Ship it is ready to share. Send a friend this:
 
-> I added a small skill to my coding agent. I say "ship it" and it thinks first, keeps the change small, and proves it works. The answers come back in plain English. https://github.com/jacotoledo/Ship-IT
+> I added a small skill to my coding agent. On a new project I say "grill me" until the spec is clear, then "ship it" to build it. The answers come back in plain English. https://github.com/jacotoledo/Ship-IT
 
 <p align="center">
   <img src="assets/mark.jpg" alt="" width="72">
   <br>
-  <b>Say the words. Let it ship.</b>
+  <b>Grill me. Then ship it.</b>
 </p>

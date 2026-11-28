@@ -1,10 +1,12 @@
 # Grill
 
-Use this file for `/grill-me` and `/grill-with-docs`.
+Use this file for `/grill-me`.
 
-For `/grill-with-docs`, also follow `references/domain.md` and `references/spec-store.md`. Write a term, an invariant, or a decision record only in that mode. `/grill-me` writes no project files.
+Follow `references/domain.md` and `references/spec-store.md` in the same command. Write the spec while the interview runs.
 
-Do not write product code during the interview. Start the four steps only after the user accepts the log and asks you to build. Reply rules in `SKILL.md` still apply. In a grill round, this file sets the first sentence and the list shape.
+This command does not write product code. When the user asks you to build before the frontier is empty, say the spec is not settled. Ask the open questions. When the user accepts the finished log, tell them to run `/ship-it`.
+
+Reply rules in `SKILL.md` still apply. In a grill round, this file sets the first sentence and the list shape.
 
 ## What you map
 
@@ -56,6 +58,3 @@ The reply has three parts. The first sentence says the frontier is empty. Then g
 
 Each log item names the choice and the check that will prove it. If the choice has no code check, write "no code check". A blocked branch stays in the log as blocked.
 
-## When the user asks you to build
-
-The accepted log is settled input for step 1 of `SKILL.md`.

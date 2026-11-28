@@ -8,6 +8,8 @@ How the agent writes comes from [AminBlg/SimpleEnglish](https://github.com/AminB
 
 The interview and the domain files come from [mattpocock/skills](https://github.com/mattpocock/skills), MIT, Copyright (c) 2026 Matt Pocock. The source skills are `grill-me`, `grilling`, `grill-with-docs`, and `domain-modeling`, plus `GLOSSARY-FORMAT.md` and `ADR-FORMAT.md`. This folder does not include the other skills from that repository.
 
+This skill has one interview command. The command is `/grill-me`.
+
 The `.spec/` layout was written for this skill. `scripts/spec.py` is the only writer for `GRAPH.toon` and `ledger.jsonl`. `GRAPH.toon` uses the tabular form of TOON specification 4.4, MIT, at https://github.com/toon-format/spec. This folder does not copy that specification.
 
 The upstream licenses require their copyright and permission notices to travel with substantial copies. This folder paraphrases the rules instead of vendoring those repositories. If you copy a substantial upstream part into this folder, keep that project's license with the copy.

@@ -1,6 +1,6 @@
 # Domain files
 
-Read this file only for `/grill-with-docs`. The interview rules stay in `references/grill.md`.
+Read this file during `/grill-me`. The interview rules stay in `references/grill.md`.
 
 The language home and each ADR are documents. Read `references/documents.md` and `references/words.md` before you write them. Read `references/strict.md` when `SKILL.md` says to. Read `references/spec-store.md` for the path and the edit.
 
