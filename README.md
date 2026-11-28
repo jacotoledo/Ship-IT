@@ -33,12 +33,12 @@ You do not have to learn a new workflow. A new project has two steps, in this or
 
 ## 🗣️ Two commands. Use them in this order.
 
-| Order | Say this | What you get |
+| Order | Say any of these | What you get |
 | --- | --- | --- |
-| 1 | 🔥 **grill me** | An interview, then a project spec. No product code yet. |
-| 2 | 🚢 **ship it** | The build. It follows the spec and finishes the project. |
+| 1 | 🔥 `grill me` · `/grill me` · `/grill-me` | An interview, then a project spec. No product code yet. |
+| 2 | 🚢 `ship it` · `/ship it` · `/ship-it` | The build. It follows the spec and finishes the project. |
 
-You can also type `/grill-me` or `/grill me`, then `/ship-it` or `/ship it`.
+The words in a row are the same command. A space and a hyphen both work. `/ship it` and `/ship-it` do the same job.
 
 > 💡 A typo, a rename, or a one-line fix in code that already exists does not need a grill. Say ship it, and name the line.
 
@@ -50,11 +50,11 @@ Start a fresh conversation after you install the folder. On a new project, say t
 
 > grill me. I want people to reset a forgotten password, and we need one shared meaning for an order.
 
-A plain **yes** accepts the suggestions in that round. The agent writes the spec as you agree. It does not write the app. When the questions stop, you get a short decision log. Accept that log. The agent then tells you to run the next command.
+A plain **yes** accepts the suggestions in that round. The agent writes the spec as you agree. It does not write the app. When the questions stop, you get a short decision log. Accept that log. The agent then tells you to run the next command. Either line builds the accepted spec:
 
-> ship it
+> /ship it
 
-That command builds the accepted spec and proves the result.
+> /ship-it
 
 A later fix in a project that already has code can start at ship it:
 
@@ -148,7 +148,7 @@ rm -rf ~/.openhands/skills/ship-it
 cp -a ship-it ~/.openhands/skills/ship-it
 ```
 
-Open a new chat. On a new project, say `grill me` first. Say `ship it` only after you accept the spec.
+Open a new chat. On a new project, say `grill me` first. After you accept the spec, say `/ship it` or `/ship-it`.
 
 🐧 🍎 🪟 The same folder works on Linux, Mac, and Windows. The skill notices the system and the console on its own. You do not configure that.
 
