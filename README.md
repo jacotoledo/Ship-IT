@@ -178,6 +178,8 @@ You can use this skill for months and never open the other files. They are there
 | `references/domain.md` | How shared words get settled. |
 | `references/spec-store.md` | How a bigger plan is stored in `.spec/` so the next chat remembers. |
 | `references/security.md` | The careful path for secrets and trust lines. |
+| `references/words.md` | The word rules for every reply. This file is already in the folder. |
+| `references/strict.md` | Extra word rulings, used only when you ask for STE. |
 | `references/documents.md` | How the agent writes a README, a runbook, or release notes. |
 | `scripts/` | Helpers for the project notebook. The agent runs these. You do not. |
 | `SOURCES.md` | Where the ideas came from. |
@@ -198,7 +200,9 @@ Ship it is its own skill. It is not a copy of another repository. Three MIT proj
 | ✍️ Plain English | [Simple English](https://github.com/AminBlg/SimpleEnglish), in the spirit of ASD-STE100 |
 | 🔥 The interview and the spec | [Matt Pocock's skills](https://github.com/mattpocock/skills): the grill and domain modeling |
 
-The official ASD-STE100 dictionary is not in this repository. It is a free download at [asd-ste100.org](https://www.asd-ste100.org/). This skill aims at that plain style. It does not claim a formal compliance certificate.
+You do not need another download to use this skill. The word rules are already in `references/words.md` and `references/strict.md`.
+
+The official ASD-STE100 dictionary is not in this repository. ASD holds the copyright and does not allow that word list to be copied into other tools. You can request your own free copy at [asd-ste100.org](https://www.asd-ste100.org/). This skill aims at that plain style. It does not claim a formal compliance certificate.
 
 The full thank-you note is in [`SOURCES.md`](SOURCES.md).
 
