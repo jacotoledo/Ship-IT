@@ -11,7 +11,7 @@ description: >
   existing code uses /ship-it and does not start a grill. Follow the
   secure-repository rules when you create a repository or cross a
   trust boundary. Use it when the user says grill me, /grill-me,
-  /grill me, ship-it, /ship-it, or ship it. Use it to implement, fix,
+  /grill me, ship-it, /ship-it, /ship it, or ship it. Use it to implement, fix,
   refactor, review, or explain code.
 triggers:
   - grill me
@@ -19,8 +19,9 @@ triggers:
   - grill-me
   - /grill-me
   - ship it
-  - /ship-it
+  - /ship it
   - ship-it
+  - /ship-it
 ---
 
 # Ship it
@@ -35,6 +36,8 @@ Read `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` when the project has one. Use the 
 
 1. `/grill-me` reads `references/grill.md`, `references/domain.md`, and `references/spec-store.md`.
 2. `/ship-it` runs the four steps in "How you work".
+
+`/grill me` and `/grill-me` are the same command. `/ship it` and `/ship-it` are the same command.
 
 A review or an explanation uses the reply rules. Edit only when the user asks for a change.
 

@@ -38,7 +38,7 @@ You do not have to learn a new workflow. A new project has two steps, in this or
 | 1 | 🔥 **grill me** | An interview, then a project spec. No product code yet. |
 | 2 | 🚢 **ship it** | The build. It follows the spec and finishes the project. |
 
-You can also type `/grill-me` or `/grill me`, then `/ship-it`.
+You can also type `/grill-me` or `/grill me`, then `/ship-it` or `/ship it`.
 
 > 💡 A typo, a rename, or a one-line fix in code that already exists does not need a grill. Say ship it, and name the line.
 
