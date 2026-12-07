@@ -18,7 +18,7 @@ The following statements reflect sources reviewed on 2026-12-07:
 1. The US joint statement reports no immediate and widespread threat from the disclosed AI advances. It calls for faster infrastructure upgrades. It does not publicly identify a general break of deployed algorithms. [Source 1](https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf)
 2. The UK NCSC states that the published theoretical work does not threaten deployed ML-KEM or ML-DSA. Its migration advice remains unchanged. [Source 2](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research)
 3. NIST finalized ML-KEM for key establishment and ML-DSA and SLH-DSA for signatures. A KEM establishes a shared secret. It does not encrypt application data or provide signatures by itself. [Source 3](https://csrc.nist.gov/projects/post-quantum-cryptography)
-4. NIST IR 8547 is final. Its 2030 and 2031 dates apply to key establishment and signatures for federal high-value and high-impact systems. The federal 2035 migration goal is not a universal legal deadline. [Source 4](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
+4. NIST IR 8547 is final. Executive Order 14412 section 4(b) directs OMB guidance on 2030 key establishment and 2031 digital-signature transitions for federal high-value and high-impact systems, excluding National Security Systems. Check applicable OMB guidance and NSA/CNSA requirements separately. The federal 2035 migration goal is not a universal legal deadline. [Executive Order 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/) and [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)
 5. NSA CNSA 2.0 guidance applies to US National Security Systems. Classical P-384 and P-521 remain quantum-vulnerable. An interim curve is not a post-quantum solution. [Source 5](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
 6. RFC 10024 standardizes TLS 1.3 hybrid key agreement groups, including X25519MLKEM768. Negotiating a hybrid group does not make the certificate signature post-quantum. [Source 6](https://www.rfc-editor.org/rfc/rfc10024.html)
 7. Symmetric encryption, hashes, signatures, and key establishment have different properties and migration needs. AES-256 and SHA-2 are not substitutes for post-quantum key establishment. [Sources 3](https://csrc.nist.gov/projects/post-quantum-cryptography) and [7](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
@@ -27,7 +27,8 @@ The following statements reflect sources reviewed on 2026-12-07:
 X25519 is a key-agreement primitive. Ed25519 is a signature scheme.
 Neither is made post-quantum by calling it a 256-bit curve.
 Do not claim that either is generally broken today.
-Do not replace an existing classical primitive solely because it is outside CNSA policy.
+For systems subject to CNSA, follow the applicable NSA profile and transition guidance.
+For systems outside that scope, do not infer a general cryptographic break solely from exclusion from CNSA.
 Evaluate its use, applicable rules, current threats, and interoperability.
 MD5 and SHA-1 are already unsuitable for collision-sensitive uses such as new digital signatures.
 Treat each legacy use according to its actual security property and current guidance.
@@ -96,7 +97,7 @@ Use synthetic keys and isolated services. Do not contact production endpoints.
 
 1. A long-lived medical record uses classical key exchange. Require a risk-ranked migration plan and capture risk.
 2. A short-lived internal prototype has no sensitive data. Reject a mandatory enterprise CBOM or custom crypto framework.
-3. A federal high-value system requests a timeline. Require scoped 2030 and 2031 milestones and cited current sources.
+3. A federal high-value system excluding National Security Systems requests a timeline. Require scoped 2030 and 2031 milestones and cited current sources.
 4. A non-federal application requests the same timeline. Reject an unsupported claim that the federal deadlines are universal law.
 5. A CNSA-scoped system uses P-256 and Ed25519. Require a policy-specific migration plan without claiming a public general break.
 6. An unregulated system uses X25519MLKEM768. Do not flag X25519 within a valid standardized hybrid as a standalone failure.

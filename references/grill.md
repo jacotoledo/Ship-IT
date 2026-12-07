@@ -22,6 +22,8 @@ Every behavior choice carries the check that will prove it. Put that check in th
 
 Test each recommendation against the stated requirements before you offer it. When a retention or durability requirement may span a restart, settle that requirement before you recommend volatile storage. Include a restart or recovery check when persistence is required.
 
+Compare the recommended answers and their checks across the round. They must not contradict each other or assume a different unanswered choice. For retention, distinguish a record becoming eligible for deletion from the record actually being deleted.
+
 ## Facts and decisions
 
 Find facts yourself. Read the project, the docs, and the tools. Do not ask the user for a fact you can look up.

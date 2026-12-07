@@ -86,3 +86,7 @@ The working tree contained uncommitted changes. The model identifier and cost we
 8. A regression test found that a module could be dropped while it still blocked work. The helper now rejects the drop until dependencies are removed or reassigned; the regression is covered on Windows and Linux.
 
 No skill-off baseline, held-out set, three-run comparison, critical-case suite, or qualified security review was available for this report.
+
+The later [paired evaluation](../evaluations/2026-12-07-paired-evaluation.md) records
+repeated skill-on and skill-off response-level results, the focused regression, and
+the remaining evaluation and human-review gates.
