@@ -20,11 +20,15 @@ Ask only a question that changes the plan. Recommend the smallest design that me
 
 Every behavior choice carries the check that will prove it. Put that check in the recommended answer.
 
+Test each recommendation against the stated requirements before you offer it. When a retention or durability requirement may span a restart, settle that requirement before you recommend volatile storage. Include a restart or recovery check when persistence is required.
+
 ## Facts and decisions
 
 Find facts yourself. Read the project, the docs, and the tools. Do not ask the user for a fact you can look up.
 
 A decision belongs to the user. Ask, then wait. Do not pick it in silence.
+
+Write only facts the user stated and decisions the user accepted into the spec. The user's explicit requirements are settled facts. Record them in the current round even when other choices remain open. Do not write a recommendation, example, or possible answer as a settled contract, acceptance check, or glossary term before the user accepts it. Before you end a round, inspect the spec for unaccepted choices that you added and remove them.
 
 If a lookup is still running, ask the frontier questions that do not depend on it. The questions that depend on it wait.
 

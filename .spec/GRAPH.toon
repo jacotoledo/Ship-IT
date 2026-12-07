@@ -1,0 +1,14 @@
+project: Ship-IT skill evaluation
+version: 0
+
+modules[4|]{id|name|status|spec_file|blocks}:
+  MOD-01|Deterministic contract tests|in_progress|modules/deterministic-contract-tests.md|none
+  MOD-02|Agent workflow evaluations|in_progress|modules/agent-workflow-evaluations.md|none
+  MOD-03|Evaluation protocol and improvement loop|in_progress|modules/evaluation-protocol-and-improvement-loop.md|none
+  MOD-04|Cryptography and post-quantum guidance|in_progress|modules/cryptography-and-post-quantum-guidance.md|none
+
+tasks[4|]{id|mod|status|priority|summary}:
+  TSK-001|MOD-01|active|P1|Implement isolated package and helper contract tests
+  TSK-002|MOD-02|active|P1|Implement and run agent workflow evaluation cases
+  TSK-003|MOD-03|active|P1|Establish baselines and compare evidence before improvements
+  TSK-004|MOD-04|active|P1|Develop and evaluate risk-based cryptography and post-quantum guidance

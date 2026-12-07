@@ -12,6 +12,8 @@ Run `scripts/env.py` before `scripts/spec.py`. Start it with `python3`, or with 
 
 Use the `SHIP_PYTHON` value it prints for every later command. `scripts/spec.py` applies the same detection when it starts. The output is one JSON object.
 
+Run one `spec.py` command at a time for each project. The scripts do not coordinate concurrent writers. After an interrupted write, inspect the affected files and run `validate`. Validation cannot detect every incomplete operation.
+
 The value `darwin` means Mac. The value `windows` means Windows. The file newline is `lf` on every operating system.
 
 Run commands from any directory:
@@ -41,6 +43,8 @@ Run commands from any directory:
 Module status is `planned`, `in_progress`, `blocked`, `verified`, or `dropped`. Task status is `planned`, `active`, `blocked`, `done`, or `dropped`. Priority is `P0`, `P1`, or `P2`. A blocked module needs `--blocked-by`. A decision that is not about one module uses `--id ROOT`.
 
 `--blocked-by` names the row that blocks this one. `set-blocks` lists the rows that wait on this one.
+Module dependencies cannot form a cycle.
+Before you drop a module that blocks work, remove or reassign its dependencies.
 
 Setting a task to `blocked` needs `--blocked-by`. The summary then starts with that module id and a colon. If the status leaves `blocked` and you pass no new summary, the script removes that prefix.
 

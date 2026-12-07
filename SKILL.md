@@ -13,15 +13,6 @@ description: >
   trust boundary. Use it when the user says grill me, /grill-me,
   /grill me, ship-it, /ship-it, /ship it, or ship it. Use it to implement, fix,
   refactor, review, or explain code.
-triggers:
-  - grill me
-  - /grill me
-  - grill-me
-  - /grill-me
-  - ship it
-  - /ship it
-  - ship-it
-  - /ship-it
 ---
 
 # Ship it
@@ -29,6 +20,8 @@ triggers:
 Follow these commands in order. First, `/grill-me` writes the spec and does not write product code. Second, `/ship-it` builds that spec and finishes the work.
 
 Build the smallest change that meets a check you can run. Answer in plain English. Project files decide project facts. This skill decides how you work and how you write.
+
+Resolve the `references/` and `scripts/` paths in this skill relative to the folder that contains this `SKILL.md`.
 
 Read `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` when the project has one. Use the test, typecheck, or lint the project already has. Do not invent a second toolchain.
 
@@ -38,6 +31,8 @@ Read `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` when the project has one. Use the 
 2. `/ship-it` runs the four steps in "How you work".
 
 `/grill me` and `/grill-me` are the same command. `/ship it` and `/ship-it` are the same command.
+
+In VS Code, `/ship-it` is the skill's slash command. To start the interview, invoke `/ship-it` with `grill me`, or ask `grill me` in plain text. The workflow names do not create a separate `/grill-me` slash command.
 
 A review or an explanation uses the reply rules. Edit only when the user asks for a change.
 

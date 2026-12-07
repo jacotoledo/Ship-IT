@@ -132,6 +132,23 @@ git clone https://github.com/jacotoledo/Ship-IT.git ship-it
 
 Put that `ship-it` folder where your agent already looks for skills.
 
+### VS Code and GitHub Copilot
+
+VS Code reads personal skills from `~/.copilot/skills/` and project skills from `.github/skills/`. The skill folder must be named `ship-it`. Keep `SKILL.md`, `references/`, and `scripts/` together.
+
+On Windows, run these PowerShell commands from the parent folder of the `ship-it` checkout. They create a directory link, so edits to the checkout appear in the installed skill. The last command fails if the destination already exists. Do not replace an existing skill without reviewing it.
+
+```powershell
+$checkout = (Resolve-Path .\ship-it).Path
+$skills = Join-Path $HOME '.copilot\skills'
+New-Item -ItemType Directory -Path $skills -Force
+New-Item -ItemType Junction -Path (Join-Path $skills 'ship-it') -Target $checkout
+```
+
+For a project-only installation, copy `SKILL.md`, `references/`, and `scripts/` into a new `.github/skills/ship-it/` folder in that project. Changes to a copy do not update the checkout.
+
+Open the project in VS Code and start a fresh Copilot chat. Select `/ship-it` from the slash menu. For an interview, add `grill me` after `/ship-it`, or ask `grill me` in plain text. `/grill-me` is a workflow name, not a separate VS Code slash command. To test discovery, open `Chat: Open Customizations` and select `Skills`. Then run `/ship-it` on a small task and review the result.
+
 <table>
   <tr>
     <td align="center" width="33%">🏠 <b>On your machine</b><br>OpenHands reads<br><code>~/.openhands/skills/ship-it</code></td>
@@ -140,17 +157,28 @@ Put that `ship-it` folder where your agent already looks for skills.
   </tr>
 </table>
 
-OpenHands, as a copy-and-go example:
+OpenHands, as a copy-and-go example. If `~/.openhands/skills/ship-it` already exists, review it before you copy:
 
 ```bash
 mkdir -p ~/.openhands/skills
-rm -rf ~/.openhands/skills/ship-it
 cp -a ship-it ~/.openhands/skills/ship-it
 ```
 
 Open a new chat. On a new project, say `grill me` first. After you accept the spec, say `/ship it` or `/ship-it`.
 
 🐧 🍎 🪟 The same folder works on Linux, Mac, and Windows. The skill notices the system and the console on its own. You do not configure that.
+
+---
+
+## Tests
+
+Run the local helper and package tests from the checkout:
+
+```text
+python -m unittest discover -s tests -v
+```
+
+The helpers and tests require Python 3.10 or later. The tests use temporary directories and do not require a network connection. A skipped case is not a pass. These tests do not prove that every agent host follows the skill. Start a fresh chat to test skill discovery and a real task in your host.
 
 ---
 

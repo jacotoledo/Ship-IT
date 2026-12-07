@@ -12,6 +12,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -200,9 +201,18 @@ def load_graph(root: Path) -> dict:
 
 def atomic_write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(text, encoding="utf-8", newline="\n")
-    temporary.replace(path)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="\n", dir=path.parent,
+            prefix=f".{path.name}.", suffix=".tmp", delete=False,
+        ) as handle:
+            temporary = Path(handle.name)
+            handle.write(text)
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def append_ledger(root: Path, record: dict) -> None:
@@ -257,20 +267,41 @@ def validate_graph(graph: dict) -> list[str]:
     dropped = {row["id"] for row in graph["modules"] if row["status"] == "dropped"}
     listed: set[str] = set()
     for row in graph["modules"]:
-        if row["blocks"] == "none":
+        if row["status"] == "dropped" or row["blocks"] == "none":
             continue
         for dep in row["blocks"].split(","):
             if dep == row["id"]:
                 errors.append(f"{row['id']} blocks itself")
             elif dep not in known:
                 errors.append(f"{row['id']} blocks unknown id {dep}")
-            elif row["status"] != "dropped" and dep in dropped:
+            elif dep in dropped:
                 errors.append(f"{row['id']} lists dropped module {dep}")
             else:
                 listed.add(dep)
     for row in graph["modules"]:
         if row["status"] == "blocked" and row["id"] not in listed:
             errors.append(f"{row['id']} is blocked but no row lists it in blocks")
+    active = known - dropped
+    edges = {
+        row["id"]: [
+            dep for dep in row["blocks"].split(",")
+            if dep in active and dep != row["id"]
+        ]
+        for row in graph["modules"]
+        if row["id"] in active
+    }
+    indegree = {module_id: 0 for module_id in active}
+    for targets in edges.values():
+        for target in targets:
+            indegree[target] += 1
+    ready = [module_id for module_id, count in indegree.items() if count == 0]
+    while ready:
+        for target in edges[ready.pop()]:
+            indegree[target] -= 1
+            if indegree[target] == 0:
+                ready.append(target)
+    if any(indegree.values()):
+        errors.append("module dependency cycle")
     task_ids = []
     for row in graph["tasks"]:
         task_ids.append(row["id"])
@@ -288,6 +319,8 @@ def validate_graph(graph: dict) -> list[str]:
                 errors.append(f"{row['id']} is blocked but summary does not start with a module id")
             elif match.group(1) not in known:
                 errors.append(f"{row['id']} is blocked by unknown id {match.group(1)}")
+            elif match.group(1) in dropped:
+                errors.append(f"{row['id']} is blocked by dropped module {match.group(1)}")
     if len(task_ids) != len(set(task_ids)):
         errors.append("duplicate task id")
     return errors
@@ -328,6 +361,8 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 
 def validate_files(root: Path, graph: dict) -> list[str]:
     errors: list[str] = []
+    if modules_dir(root).resolve() != spec_dir(root).resolve() / "modules":
+        return ["modules directory must stay in the spec store"]
     constitution = constitution_path(root)
     if not constitution.is_file():
         errors.append("CONSTITUTION.md is missing")
@@ -345,6 +380,9 @@ def validate_files(root: Path, graph: dict) -> list[str]:
             errors.append(f"{row['id']} spec file must stay in modules/")
             continue
         path = modules_dir(root) / name
+        if path.resolve().parent != modules_dir(root).resolve():
+            errors.append(f"{row['id']} spec file must stay in modules/")
+            continue
         if not path.is_file():
             errors.append(f"{row['id']} spec file is missing: {row['spec_file']}")
             continue
@@ -377,7 +415,7 @@ def validate_files(root: Path, graph: dict) -> list[str]:
             stripped = line.strip()
             if re.match(r"^- \[[ x]\]( |$)", stripped):
                 continue
-            if re.match(r"^- \[[^\]]+\]", stripped):
+            if re.match(r"^- \[[^\]]+\](?:\s|$)", stripped):
                 errors.append(f"{row['id']} has a bad checkbox: {stripped}")
     if modules_dir(root).is_dir():
         for path in sorted(modules_dir(root).glob("*.md")):
@@ -421,6 +459,11 @@ def validate_files(root: Path, graph: dict) -> list[str]:
 def validate_all(root: Path) -> list[str]:
     if not spec_dir(root).is_dir():
         return ["no spec store"]
+    if spec_dir(root).resolve().parent != root.resolve():
+        return ["spec store must stay in the project root"]
+    for path in (graph_path(root), constitution_path(root), ledger_path(root)):
+        if path.resolve().parent != spec_dir(root).resolve():
+            return [f"{path.name} must stay in the spec store"]
     try:
         graph = load_graph(root)
     except SpecError as exc:
@@ -464,8 +507,9 @@ def commit(root: Path, graph: dict, new_files: list[tuple[Path, str]], record: d
 
 
 def require_store(root: Path) -> dict:
-    if not spec_dir(root).is_dir():
-        raise SpecError("no spec store")
+    errors = validate_all(root)
+    if errors:
+        raise SpecError(errors[0])
     return load_graph(root)
 
 
@@ -737,6 +781,12 @@ def cmd_drop(args: argparse.Namespace, kind: str) -> None:
     if row["status"] == "dropped":
         raise SpecError(f"{row['id']} is already dropped")
     if kind == "module":
+        blocked_tasks = [
+            task["id"] for task in graph["tasks"]
+            if task["status"] == "blocked" and task["summary"].startswith(f"{row['id']}:")
+        ]
+        if row["blocks"] != "none" or blocked_tasks:
+            raise SpecError(f"{row['id']} still blocks work; remove or reassign its dependencies")
         _strip_block(graph, row["id"])
     row["status"] = "dropped"
     record = {"ts": args.ts or utc_now(), "op": op, "id": row["id"], "why": why}
@@ -797,6 +847,10 @@ def cmd_log(args: argparse.Namespace) -> None:
     root = Path(args.root).resolve()
     if not spec_dir(root).is_dir():
         raise SpecError("no spec store")
+    if spec_dir(root).resolve().parent != root:
+        raise SpecError("spec store must stay in the project root")
+    if ledger_path(root).resolve().parent != spec_dir(root).resolve():
+        raise SpecError("ledger.jsonl must stay in the spec store")
     matched = []
     for record in ledger_records(root):
         if args.id and record.get("id") != args.id:
